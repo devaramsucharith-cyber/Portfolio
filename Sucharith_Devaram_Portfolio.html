@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sucharith Devaram — VLSI / RTL Engineer</title>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --amber:#d4a24c;--cyan:#66e0d4;--green:#7ed957;
+  --text:#ebe8df;--muted:rgba(235,232,223,0.42);
+  --border:rgba(255,255,255,0.08);--bg:#050608;
+}
+html{scroll-behavior:auto;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cur{width:6px;height:6px;background:var(--text);transition:width .3s,height .3s,background .3s;}
+#cur2{width:34px;height:34px;border:1px solid rgba(212,162,76,.4);transition:all .35s;}
+body.hov #cur{width:4px;height:4px;background:var(--cyan);}
+body.hov #cur2{width:52px;height:52px;border-color:rgba(102,224,212,.55);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3.5rem;transition:opacity .5s,transform .5s,background .5s,backdrop-filter .5s,border-color .5s;border-bottom:1px solid transparent;opacity:0;transform:translateY(-100%);pointer-events:none;}
+nav.scrolled{background:rgba(5,6,8,.85);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);opacity:1;transform:translateY(0);pointer-events:auto;}
+.nl{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.6rem;}
+.nl::before{content:'';width:8px;height:8px;background:var(--cyan);display:inline-block;box-shadow:0 0 8px var(--cyan);animation:nbeat 2s ease-in-out infinite;}
+@keyframes nbeat{0%,100%{opacity:.45;}50%{opacity:1;}}
+.nr{display:flex;align-items:center;gap:2.5rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links li{position:relative;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-links a .uline{position:absolute;bottom:-4px;left:0;right:0;height:1px;overflow:hidden;}
+.nav-links a .uline::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--cyan),var(--amber));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.nav-links a:hover .uline::before{transform:scaleX(1);}
+.nav-links a.active .uline::before{transform:scaleX(1);background:var(--amber);}
+.nav-links a .uline::after{content:'';position:absolute;inset:0;background:var(--border);}
+.nav-links li::before{
+  content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%) scale(0);
+  width:3px;height:3px;background:var(--amber);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
+}
+.nav-links li:has(a.active)::before{transform:translateX(-50%) scale(1);}
+.ncta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bg);text-decoration:none;
+  background:var(--text);border:1px solid var(--text);
+  padding:.55rem 1.4rem;border-radius:2px;
+  transition:all .3s;font-weight:500;
+  position:relative;overflow:hidden;
+}
+.ncta::before{content:'';position:absolute;inset:0;background:var(--amber);transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:-1;}
+.ncta:hover{border-color:var(--amber);color:var(--bg);}
+.ncta:hover::before{transform:translateY(0);}
+.ncta{background:var(--text);z-index:1;}
+.scramble-char{display:inline-block;transition:color .1s;}
+.scramble-char.scrambling{color:var(--cyan);}
+.stat-scramble .scramble-char.scrambling{color:var(--amber)!important;}
+
+/* ══ HERO — SISYPHUS ══ */
+#hero{
+  position:relative;height:100vh;min-height:680px;overflow:hidden;
+  background:#000;
+}
+#starfield{position:absolute;inset:0;z-index:0;width:100%;height:100%;}
+/* Corner frame brackets */
+.hero-corner{position:absolute;width:48px;height:48px;z-index:20;}
+.hero-corner.tl{top:72px;left:24px;border-top:1.5px solid rgba(255,255,255,.35);border-left:1.5px solid rgba(255,255,255,.35);}
+.hero-corner.tr{top:72px;right:24px;border-top:1.5px solid rgba(255,255,255,.35);border-right:1.5px solid rgba(255,255,255,.35);}
+.hero-corner.bl{bottom:72px;left:24px;border-bottom:1.5px solid rgba(255,255,255,.35);border-left:1.5px solid rgba(255,255,255,.35);}
+.hero-corner.br{bottom:72px;right:24px;border-bottom:1.5px solid rgba(255,255,255,.35);border-right:1.5px solid rgba(255,255,255,.35);}
+
+/* Sisyphus SVG canvas — left side */
+.sisyphus-wrap{
+  position:absolute;
+  left:2%;top:50%;transform:translateY(-50%);
+  width:45vw;max-width:640px;height:88%;
+  z-index:5;
+  display:flex;align-items:center;justify-content:center;
+}
+.sisyphus-wrap svg{width:100%;height:100%;opacity:.88;}
+
+/* Hero content right side */
+.hero-content{
+  position:absolute;right:0;top:0;bottom:0;
+  width:55%;padding:10rem 8% 8rem 2rem;
+  display:flex;flex-direction:column;justify-content:center;
+  z-index:10;
+}
+.hero-topline{display:flex;align-items:center;gap:.7rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s cubic-bezier(.16,1,.3,1) .4s forwards;}
+.hero-topline::before{content:'';flex:0 0 38px;height:1px;background:rgba(255,255,255,.4);}
+.hero-topline::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.4);}
+.hero-topline-txt{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.3em;color:rgba(255,255,255,.55);padding:0 .2rem;}
+
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(4rem,9vw,8.5rem);
+  font-weight:300;color:#fff;
+  letter-spacing:-.035em;
+  line-height:.95;margin-bottom:1.8rem;
+  overflow:hidden;
+  font-style:italic;
+}
+.hero-title-inner{
+  display:block;transform:translateY(110%);
+  animation:lineUp 1s cubic-bezier(.16,1,.3,1) .5s forwards;
+}
+.hero-title .accent{font-style:normal;color:var(--amber);font-weight:400;}
+@keyframes lineUp{to{transform:translateY(0);}}
+
+.hero-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.5rem;letter-spacing:.5em;color:rgba(255,255,255,.3);
+  margin-bottom:2rem;opacity:0;
+  animation:fadeUp .7s ease .65s forwards;
+  /* dotted line style */
+  display:flex;align-items:center;gap:4px;
+}
+.hero-sub::before,.hero-sub::after{
+  content:'';flex:1;height:1px;
+  background-image:linear-gradient(to right,rgba(255,255,255,.35) 50%,transparent 50%);
+  background-size:4px 1px;
+}
+
+.hero-body{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.95rem;line-height:1.75;color:rgba(255,255,255,.82);
+  letter-spacing:.02em;max-width:540px;margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .8s cubic-bezier(.16,1,.3,1) .8s forwards;
+  position:relative;
+}
+.hero-body::before{
+  content:'';position:absolute;left:-18px;top:16px;
+  width:8px;height:8px;border:1px solid rgba(255,255,255,.35);
+}
+
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s cubic-bezier(.16,1,.3,1) .95s forwards;}
+.hcta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;border:1px solid rgba(255,255,255,.8);color:#fff;text-decoration:none;
+  padding:.9rem 1.6rem;transition:all .25s;font-weight:400;
+  position:relative;
+}
+.hcta:hover{background:#fff;color:#000;}
+.hcta .corner{position:absolute;width:6px;height:6px;border:1px solid #fff;opacity:0;transition:opacity .25s;}
+.hcta .corner.tl{top:-3px;left:-3px;border-right:none;border-bottom:none;}
+.hcta .corner.br{bottom:-3px;right:-3px;border-left:none;border-top:none;}
+.hcta:hover .corner{opacity:1;}
+
+.hero-footline{
+  margin-top:2.5rem;padding-top:1rem;display:flex;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeUp .8s ease 1.1s forwards;
+}
+.hero-footline::before{content:'';width:8px;height:1px;background:rgba(255,255,255,.3);}
+.hero-footline::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.3);}
+.hero-footline span{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.22em;color:rgba(255,255,255,.45);}
+
+/* Hero signoff (replaces CTA buttons + protocol line) */
+.hero-signoff{
+  margin-top:3rem;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:fadeUp .9s cubic-bezier(.16,1,.3,1) 1.05s forwards;
+  max-width:540px;
+}
+.hero-signoff .hs-name{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:#fff;
+}
+.hero-signoff .hs-sep{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1rem;
+  color:var(--amber);font-weight:300;
+}
+.hero-signoff .hs-role{
+  font-family:'Fraunces',serif;font-style:italic;font-size:.95rem;
+  color:rgba(255,255,255,.65);font-weight:300;
+}
+
+/* Hero top bar — UIMIX style */
+#hero-topbar{
+  position:absolute;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  background:transparent;
+  opacity:0;animation:fadeUp .6s ease .2s forwards;
+}
+#hero-topbar.hide{opacity:0;pointer-events:none;}
+.htb-l,.htb-r{display:flex;align-items:center;gap:1rem;}
+.htb-brand{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+  font-size:1.1rem;color:#fff;letter-spacing:.04em;
+  transform:skewX(-8deg);
+}
+.htb-div{width:1px;height:14px;background:rgba(255,255,255,.35);}
+.htb-meta{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.55);letter-spacing:.08em;}
+.htb-coord{display:flex;align-items:center;gap:.6rem;}
+.htb-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.4);}
+/* Hero bottom status bar */
+#hero-botbar{
+  position:absolute;bottom:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem 2rem;
+  border-top:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.35);backdrop-filter:blur(6px);
+  opacity:0;animation:fadeUp .6s ease 1.3s forwards;
+}
+.hbb-grp{display:flex;align-items:center;gap:.8rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.5);letter-spacing:.1em;}
+.hbb-bars{display:flex;gap:2px;align-items:flex-end;height:12px;}
+.hbb-bars i{display:inline-block;width:2px;background:rgba(255,255,255,.35);animation:eqbar 1.2s ease-in-out infinite;}
+@keyframes eqbar{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1);}}
+.hbb-bars i:nth-child(1){height:10px;animation-delay:0s;}
+.hbb-bars i:nth-child(2){height:6px;animation-delay:.1s;}
+.hbb-bars i:nth-child(3){height:12px;animation-delay:.2s;}
+.hbb-bars i:nth-child(4){height:5px;animation-delay:.3s;}
+.hbb-bars i:nth-child(5){height:10px;animation-delay:.4s;}
+.hbb-bars i:nth-child(6){height:7px;animation-delay:.5s;}
+.hbb-bars i:nth-child(7){height:11px;animation-delay:.6s;}
+.hbb-bars i:nth-child(8){height:4px;animation-delay:.7s;}
+.hbb-dots{display:flex;gap:3px;}
+.hbb-dots i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.35);animation:dpulse 1.5s ease-in-out infinite;}
+.hbb-dots i:nth-child(2){animation-delay:.2s;}
+.hbb-dots i:nth-child(3){animation-delay:.4s;}
+@keyframes dpulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* MARQUEE */
+.mq{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:.85rem 0;background:rgba(212,162,76,.025);backdrop-filter:blur(8px);}
+.mq-track{display:flex;animation:mqroll 38s linear infinite;white-space:nowrap;}
+.mq:hover .mq-track{animation-play-state:paused;}
+.mq-i{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);padding:0 2.2rem;letter-spacing:.18em;text-transform:uppercase;}
+.mq-sep{color:var(--amber);font-family:'Fraunces',serif;font-style:italic;font-size:.85rem;vertical-align:middle;text-transform:none;letter-spacing:0;}
+@keyframes mqroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+section.sec{padding:9rem 3.5rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.si{max-width:1260px;margin:0 auto;position:relative;z-index:1;}
+.sh{display:flex;align-items:baseline;gap:1.8rem;margin-bottom:6rem;position:relative;}
+.sh::after{content:'';position:absolute;right:0;top:50%;width:40%;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.sn{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.2em;}
+.st{font-family:'Fraunces',serif;font-size:clamp(2rem,3.8vw,3.2rem);font-weight:300;letter-spacing:-.02em;}
+.st em{font-style:italic;color:rgba(212,162,76,0.78);font-weight:300;}
+
+/* Section backdrops */
+.sec-neb{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(102,224,212,.04) 0%,rgba(212,162,76,.03) 40%,transparent 70%);}
+.sec-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+/* Circuit trace backdrop for sections */
+.sec-circuit{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;
+  background-image:
+    linear-gradient(rgba(102,224,212,.4) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(102,224,212,.4) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 80%);
+}
+
+/* Shimmer metal effect — CSS only */
+@property --lm-angle{syntax:'<angle>';inherits:false;initial-value:0deg;}
+@property --lm-pos{syntax:'<percentage>';inherits:false;initial-value:0%;}
+.lm-css{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  --lm-angle:0deg;--lm-pos:0%;
+  background:linear-gradient(
+    var(--lm-angle),
+    transparent 0%,
+    rgba(60,80,140,.04) 20%,
+    rgba(100,130,200,.07) var(--lm-pos),
+    rgba(180,200,255,.04) 55%,
+    transparent 80%
+  );
+  animation:lmShift 9s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
+}
+@keyframes lmShift{
+  0%{--lm-angle:15deg;--lm-pos:30%;}
+  33%{--lm-angle:35deg;--lm-pos:55%;}
+  66%{--lm-angle:20deg;--lm-pos:40%;}
+  100%{--lm-angle:45deg;--lm-pos:65%;}
+}
+
+/* ABOUT */
+.about-g{display:grid;grid-template-columns:1.1fr 1fr;gap:8rem;align-items:start;}
+.at p{font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.95;color:var(--muted);margin-bottom:1.3rem;}
+.at p strong{color:var(--text);font-weight:500;}
+.at blockquote{
+  font-family:'Fraunces',serif;font-size:1.45rem;font-style:italic;font-weight:300;
+  line-height:1.5;color:var(--text);
+  border-left:2px solid var(--amber);padding-left:1.5rem;margin:2.5rem 0;
+}
+.ach-g{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:3rem;background:var(--border);border:1px solid var(--border);}
+.ach{background:var(--bg);padding:2rem;transition:background .3s;position:relative;}
+.ach:hover{background:rgba(255,255,255,.025);}
+.ach::before{content:'';position:absolute;top:10px;right:10px;width:4px;height:4px;border-top:1px solid var(--amber);border-right:1px solid var(--amber);}
+.ach .n{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:300;line-height:1;color:var(--text);}
+.ach .l{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.1em;margin-top:.5rem;line-height:1.55;text-transform:uppercase;}
+.fr{display:flex;justify-content:space-between;align-items:baseline;padding:1.1rem 0;border-bottom:1px dashed var(--border);gap:1rem;}
+.fr:first-child{border-top:1px dashed var(--border);}
+.fk{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.fv{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text);text-align:right;}
+.fv.open{color:var(--green);}
+.fv a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--muted);transition:text-decoration-color .25s;}
+.fv a:hover{text-decoration-color:var(--amber);}
+
+/* EXPERIENCE */
+.ei{display:grid;grid-template-columns:220px 1fr 40px;gap:4rem;align-items:start;padding:3rem 0;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.ei::before{content:'';position:absolute;inset:0;left:-100%;background:rgba(102,224,212,.022);transition:left .55s cubic-bezier(.16,1,.3,1);pointer-events:none;}
+.ei:hover::before{left:0;}
+.em .ed{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
+.em .ed::before{content:'';width:5px;height:5px;background:var(--amber);border-radius:50%;}
+.em .ec{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;color:var(--text);line-height:1.35;}
+.em .ec small{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);margin-top:.35rem;letter-spacing:.05em;font-weight:400;}
+.eb h3{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:300;color:var(--text);margin-bottom:1.2rem;line-height:1.2;}
+.eb ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.eb ul li{font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.7;color:var(--muted);padding-left:1.3rem;position:relative;}
+.eb ul li::before{content:'›';position:absolute;left:0;color:var(--amber);font-size:.95rem;top:-.08rem;font-family:'Fraunces',serif;}
+.eb ul li strong{color:var(--text);font-weight:500;}
+.etags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.3rem;}
+.et{border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.22rem .6rem;border-radius:2px;letter-spacing:.06em;}
+.ei:hover .et{border-color:rgba(212,162,76,.22);}
+.ea{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.1rem;color:rgba(255,255,255,.08);
+  transition:color .35s,transform .35s;
+  align-self:center;font-weight:300;
+}
+.ei:hover .ea{
+  color:var(--amber);transform:translate(4px,-4px);
+  text-shadow:0 0 12px rgba(212,162,76,0.5);
+}
+
+/* PROJECTS (VLSI) */
+.vlsi-g{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);}
+.vlsi-c{background:var(--bg);padding:3rem;position:relative;overflow:hidden;transition:background .4s;}
+.vlsi-c:hover{background:rgba(102,224,212,.018);}
+.vlsi-c::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(102,224,212,.035),transparent);opacity:0;transition:opacity .4s;pointer-events:none;}
+.vlsi-c:hover::after{opacity:1;}
+/* Corner brackets on cards */
+.vlsi-c::before{content:'';position:absolute;top:14px;right:14px;width:10px;height:10px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);opacity:.5;}
+.vlsi-m{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.8rem;display:flex;align-items:center;gap:.7rem;}
+.vlsi-m::before{content:'';width:18px;height:1px;background:var(--cyan);}
+.vlsi-c h3{font-family:'Fraunces',serif;font-size:1.85rem;font-weight:300;line-height:1.15;margin-bottom:.4rem;}
+.vlsi-c .pd{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:.06em;}
+.vlsi-c ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.vlsi-c ul li{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);line-height:1.7;padding-left:1rem;position:relative;}
+.vlsi-c ul li::before{content:'·';position:absolute;left:0;color:var(--cyan);font-size:1.2rem;top:-.2rem;}
+.vlsi-c ul li strong{color:var(--text);font-weight:500;}
+.sst{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:2rem;padding-top:1.5rem;border-top:1px dashed var(--border);}
+.ss{border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:.22rem .6rem;border-radius:2px;letter-spacing:.05em;transition:border-color .2s,color .2s;text-transform:uppercase;}
+.vlsi-c:hover .ss{border-color:rgba(102,224,212,.22);color:rgba(235,232,223,.45);}
+
+/* SKILLS */
+.sk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:5rem;}
+.sk-col h4{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;}
+.sk-col h4::before{content:'';width:6px;height:6px;background:var(--cyan);}
+.ske{margin-bottom:1.7rem;}
+.ske:last-child{margin-bottom:0;}
+.skr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem;}
+.skt{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text);letter-spacing:.01em;}
+.skl{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
+.skb{height:1px;background:var(--border);position:relative;}
+.skf{position:absolute;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--cyan),rgba(102,224,212,.3));transition:width 1.8s cubic-bezier(.16,1,.3,1);width:0;}
+.ske:nth-child(2) .skf{transition-delay:.0s;}
+.ske:nth-child(3) .skf{transition-delay:.08s;}
+.ske:nth-child(4) .skf{transition-delay:.16s;}
+.ske:nth-child(5) .skf{transition-delay:.24s;}
+.ske:nth-child(6) .skf{transition-delay:.32s;}
+
+/* PROJECTS list */
+.pj{display:grid;grid-template-columns:64px 1fr 150px;gap:3rem;align-items:center;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.pj::before{content:'';position:absolute;inset:0;left:-100%;background:rgba(212,162,76,.018);transition:left .5s cubic-bezier(.16,1,.3,1);pointer-events:none;}
+.pj:hover::before{left:0;}
+.pjn{font-family:'Fraunces',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:var(--muted);}
+.pji h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:300;margin-bottom:.35rem;color:var(--text);}
+.pji p{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);line-height:1.65;}
+.pj-stack{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.9rem;}
+.ptg{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.05em;border:1px solid var(--border);color:var(--muted);padding:.2rem .55rem;border-radius:2px;text-transform:uppercase;}
+.pjt{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;opacity:.5;}
+
+/* CERTS */
+.cert-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.ct{background:var(--bg);padding:2.5rem;transition:background .3s;position:relative;}
+.ct:hover{background:rgba(255,255,255,.028);}
+.ct-ic{font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;margin-bottom:1.5rem;display:block;color:var(--amber);opacity:.7;}
+.ct h4{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:300;color:var(--text);margin-bottom:.4rem;line-height:1.3;}
+.ct p{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--muted);letter-spacing:.06em;}
+
+/* LEADERSHIP */
+.ld-g{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);}
+.lc{background:var(--bg);padding:3rem;transition:background .3s;}
+.lc:hover{background:rgba(255,255,255,.022);}
+.lc .lp{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem;}
+.lc .lp::before{content:'';width:14px;height:1px;background:var(--cyan);}
+.lc h3{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:300;color:var(--text);margin-bottom:1rem;line-height:1.25;}
+.lc p{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);line-height:1.8;}
+
+/* CTA */
+#cta{padding:12rem 3.5rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.cta-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 80%);
+}
+.cta-sub{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;position:relative;z-index:1;}
+.cta-h{font-family:'Fraunces',serif;font-size:clamp(3rem,7.5vw,7.6rem);font-weight:300;line-height:.95;letter-spacing:-.02em;margin-bottom:4rem;position:relative;z-index:1;}
+.cta-h em{font-style:italic;color:var(--muted);}
+.cta-acts{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;position:relative;z-index:1;}
+.cta-a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  border:1px solid rgba(255,255,255,.22);color:var(--text);
+  padding:1rem 2rem;border-radius:2px;
+  transition:all .35s;font-weight:400;
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(8px);
+}
+.cta-a:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);}
+.cta-a.p{
+  background:var(--text);color:var(--bg);border-color:var(--text);font-weight:500;
+  box-shadow:0 4px 24px rgba(235,232,223,.12),0 0 0 0 rgba(235,232,223,.3);
+  transition:all .35s;
+}
+.cta-a.p:hover{background:rgba(235,232,223,.9);box-shadow:0 6px 32px rgba(235,232,223,.22),0 0 0 4px rgba(235,232,223,.08);transform:translateY(-1px);}
+.cta-mail{display:block;margin-top:3.5rem;font-family:'Fraunces',serif;font-size:1.05rem;font-style:italic;color:var(--muted);text-decoration:none;transition:color .3s;position:relative;z-index:1;}
+.cta-mail:hover{color:var(--text);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2.2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;}
+.fl{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--text);text-decoration:none;opacity:.7;}
+.flinks{display:flex;gap:2rem;}
+.flinks a{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.flinks a:hover{color:var(--text);}
+footer p{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.08em;}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.r.in{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+@media(max-width:960px){
+  body{cursor:auto;}
+  #cur,#cur2{display:none;}
+  nav{padding:1.2rem 1.2rem;}.nav-links{display:none;}
+  .ncta{font-size:.6rem;padding:.5rem 1.1rem;}
+  section.sec{padding:5rem 1.5rem;}
+  .about-g,.vlsi-g,.ld-g{grid-template-columns:1fr;}
+  .ei{grid-template-columns:1fr;gap:1.2rem;}.ea{display:none;}
+  .pj{grid-template-columns:44px 1fr;}.pjt{display:none;}
+  .sk-g{grid-template-columns:1fr;gap:3rem;}
+  .cert-g{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2rem 1.5rem;}
+  .ach-g{grid-template-columns:1fr 1fr;}
+  /* Hero mobile layout */
+  #hero{height:auto;min-height:100vh;}
+  .sisyphus-wrap{position:relative;width:80vw;max-width:320px;height:40vh;margin:7rem auto 0;left:auto;top:auto;transform:none;}
+  .hero-content{position:relative;width:100%;padding:2rem 1.5rem 5rem;}
+  .hero-corner{width:28px;height:28px;}
+  .hero-corner.tl,.hero-corner.tr{top:58px;}
+  .hero-corner.bl,.hero-corner.br{bottom:58px;}
+  #hero-topbar{padding:.7rem 1rem;}
+  #hero-botbar{padding:.5rem 1rem;}
+  .htb-coord,.hbb-grp:last-child{display:none;}
+  .fr{flex-direction:column;align-items:flex-start;gap:.3rem;}
+  .fv{text-align:left;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<nav id="nav">
+  <a href="#hero" class="nl">S. Devaram</a>
+  <div class="nr">
+    <ul class="nav-links">
+      <li><a href="#about" data-text="About"><span class="stxt">About</span><span class="uline"></span></a></li>
+      <li><a href="#experience" data-text="Experience"><span class="stxt">Experience</span><span class="uline"></span></a></li>
+      <li><a href="#education" data-text="Education"><span class="stxt">Education</span><span class="uline"></span></a></li>
+      <li><a href="#vlsi" data-text="Projects"><span class="stxt">Projects</span><span class="uline"></span></a></li>
+      <li><a href="#skills" data-text="Skills"><span class="stxt">Skills</span><span class="uline"></span></a></li>
+    </ul>
+    <a href="#cta" class="ncta">Connect</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO — SISYPHUS / ENDLESS PURSUIT ═══ -->
+<section id="hero">
+  <canvas id="starfield"></canvas>
+
+  <div id="hero-topbar">
+    <div class="htb-l">
+      <div class="htb-brand">Sucharith Devaram</div>
+      <div class="htb-div"></div>
+      <span class="htb-meta">EST. 2026</span>
+    </div>
+    <div class="htb-r htb-coord">
+      <span class="htb-meta">LAT: 36.7378°</span>
+      <div class="htb-dot"></div>
+      <span class="htb-meta">LONG: -119.7871°</span>
+    </div>
+  </div>
+
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <!-- Sisyphus — SVG stippled figure -->
+  <div class="sisyphus-wrap">
+    <svg viewBox="0 0 500 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="boulderGrad" cx="0.35" cy="0.3" r="0.72">
+          <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+          <stop offset="28%" stop-color="#fff" stop-opacity=".75"/>
+          <stop offset="58%" stop-color="#fff" stop-opacity=".35"/>
+          <stop offset="85%" stop-color="#fff" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="dots" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.85" fill="#fff"/>
+        </pattern>
+        <pattern id="dotsFine" x="0" y="0" width="3" height="3" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.65" fill="#fff"/>
+        </pattern>
+        <mask id="boulderMask">
+          <circle cx="175" cy="195" r="165" fill="url(#boulderGrad)"/>
+        </mask>
+
+        <!-- Sisyphus figure — classical kneeling posture pushing boulder from bottom-right -->
+        <mask id="figureMask">
+          <g fill="#fff">
+            <!-- Head (tilted up toward boulder, angular) -->
+            <path d="M 248 232 
+                     Q 232 232 228 250 
+                     Q 226 268 238 280 
+                     Q 256 284 268 274 
+                     Q 274 258 270 242 
+                     Q 262 232 248 232 Z"/>
+            <!-- Jaw/beard shadow -->
+            <path d="M 238 275 Q 250 290 268 278 L 270 282 Q 252 298 236 286 Z"/>
+            <!-- Neck/shoulders -->
+            <path d="M 240 288 L 272 290 L 280 310 L 232 308 Z"/>
+
+            <!-- Torso — straining forward, muscular -->
+            <path d="M 226 305 
+                     Q 210 345 202 390 
+                     Q 198 440 215 478 
+                     L 300 482 
+                     Q 322 460 318 410 
+                     Q 312 355 294 315 
+                     Q 278 298 258 300 
+                     Q 242 298 230 300 Z"/>
+
+            <!-- Chest definition (subtle) -->
+            <path d="M 232 318 L 288 320 L 284 345 L 236 343 Z" opacity=".78"/>
+
+            <!-- Left arm (viewer's left) — extended up, pushing into boulder -->
+            <path d="M 228 308 
+                     Q 198 280 168 250 
+                     Q 140 225 115 212 
+                     L 98 235 
+                     Q 130 250 158 275 
+                     Q 190 302 215 328 Z"/>
+            <!-- Left hand grip on boulder -->
+            <path d="M 95 230 Q 85 222 92 210 L 118 208 Q 128 215 120 228 Z"/>
+
+            <!-- Right arm — forward/up, parallel push -->
+            <path d="M 270 305 
+                     Q 255 265 228 225 
+                     Q 200 188 165 172 
+                     L 148 196 
+                     Q 185 216 210 248 
+                     Q 245 290 262 320 Z"/>
+            <!-- Right hand grip -->
+            <path d="M 144 192 Q 134 182 142 170 L 168 170 Q 178 180 170 194 Z"/>
+
+            <!-- Back hump from strain -->
+            <path d="M 298 320 Q 320 330 322 365 Q 316 385 302 380 Z" opacity=".85"/>
+
+            <!-- Right thigh — forward, bent, planted -->
+            <path d="M 278 478 
+                     Q 298 515 320 552 
+                     Q 342 588 365 605 
+                     L 398 595 
+                     Q 380 565 355 530 
+                     Q 328 490 302 478 Z"/>
+
+            <!-- Left thigh — back, kneeling, bent sharply -->
+            <path d="M 222 478 
+                     Q 205 510 198 550 
+                     Q 195 585 210 612 
+                     L 250 612 
+                     Q 258 582 255 548 
+                     Q 253 510 250 482 Z"/>
+
+            <!-- Right calf/foot (forward planted) -->
+            <path d="M 358 598 
+                     Q 378 618 398 645 
+                     L 438 648 
+                     Q 422 622 402 602 Z"/>
+
+            <!-- Left calf/foot (tucked under) -->
+            <path d="M 202 608 
+                     Q 180 625 165 652 
+                     L 240 656 
+                     Q 246 635 240 618 Z"/>
+
+            <!-- Musculature hint: thigh line -->
+            <rect x="218" y="495" width="3" height="95" transform="rotate(6 219 540)" opacity=".4"/>
+            <rect x="300" y="495" width="3" height="95" transform="rotate(-6 301 540)" opacity=".4"/>
+
+            <!-- Ground platform -->
+            <rect x="150" y="650" width="295" height="7"/>
+            <rect x="160" y="660" width="275" height="2" opacity=".6"/>
+          </g>
+        </mask>
+      </defs>
+
+      <!-- Architectural reference rectangle + golden ratio -->
+      <g stroke="rgba(255,255,255,0.22)" stroke-width="1" fill="none">
+        <rect x="118" y="115" width="302" height="560"/>
+        <path d="M 118 675 Q 118 540 253 540 Q 388 540 388 675" stroke-width=".8"/>
+        <path d="M 253 540 Q 253 405 388 405" stroke-width=".8"/>
+        <!-- Small reference box in corner -->
+        <rect x="318" y="545" width="55" height="55" stroke-width=".6"/>
+        <line x1="318" y1="545" x2="373" y2="600" stroke-width=".35"/>
+        <line x1="373" y1="545" x2="318" y2="600" stroke-width=".35"/>
+        <!-- Cross-reference lines -->
+        <line x1="118" y1="280" x2="420" y2="280" stroke-width=".3" stroke-dasharray="2 3"/>
+        <line x1="253" y1="115" x2="253" y2="280" stroke-width=".3" stroke-dasharray="2 3"/>
+      </g>
+
+      <!-- Boulder (dotted sphere) -->
+      <g mask="url(#boulderMask)">
+        <rect x="0" y="20" width="350" height="350" fill="url(#dots)"/>
+      </g>
+      <!-- Faint boulder outline -->
+      <circle cx="175" cy="195" r="165" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+      <!-- Subtle boulder highlight ring -->
+      <circle cx="175" cy="195" r="165" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+
+      <!-- Figure -->
+      <g mask="url(#figureMask)">
+        <rect x="80" y="200" width="360" height="475" fill="url(#dotsFine)"/>
+      </g>
+
+      <!-- Tick marks around boulder -->
+      <g stroke="rgba(255,255,255,0.3)" stroke-width=".6">
+        <line x1="175" y1="22" x2="175" y2="34"/>
+        <line x1="346" y1="195" x2="358" y2="195"/>
+        <line x1="175" y1="356" x2="175" y2="368"/>
+        <line x1="4" y1="195" x2="16" y2="195"/>
+        <!-- diagonal reference marks -->
+        <circle cx="175" cy="195" r="2" fill="rgba(255,255,255,0.35)" stroke="none"/>
+      </g>
+
+      <!-- Top figure label -->
+      <text x="253" y="102" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(255,255,255,0.42)" text-anchor="middle" letter-spacing="1.8">FIG.01 &mdash; PETRA VOLUBILIS</text>
+      <!-- Tiny corner label -->
+      <text x="388" y="692" font-family="JetBrains Mono, monospace" font-size="6" fill="rgba(255,255,255,0.3)" text-anchor="end" letter-spacing="1">§ I</text>
+    </svg>
+  </div>
+
+  <!-- Right-side content -->
+  <div class="hero-content">
+    <div class="hero-topline">
+      <span class="hero-topline-txt">∞ &nbsp; EST. 2024</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="hero-title-inner">Sucharith.</span>
+    </h1>
+
+    <div class="hero-sub">· · · · · · · · · · · · · · · ·</div>
+
+    <p class="hero-body">
+      Graduate Electrical Engineer — RTL design, DFT, and sub-45nm CMOS. Every netlist, every test pattern, every timing path is a boulder worth pushing. The silicon demands nothing less.
+    </p>
+
+    <div class="hero-signoff">
+      <span class="hs-name">M.S. ECE</span>
+      <span class="hs-sep">/</span>
+      <span class="hs-role">California State University, Fresno</span>
+    </div>
+  </div>
+
+  <div id="hero-botbar">
+    <div class="hbb-grp">
+      <span>SYSTEM.ACTIVE</span>
+      <div class="hbb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span>V1.0.0</span>
+    </div>
+    <div class="hbb-grp">
+      <span>◐ RENDERING</span>
+      <div class="hbb-dots"><i></i><i></i><i></i></div>
+      <span>FRAME: ∞</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-track">
+  <span class="mq-i">Verilog HDL</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">SystemVerilog</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">RTL Design</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">DFT · ATPG</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Synopsys Design Compiler</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">TetraMAX</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Cadence Virtuoso</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Sub-45nm CMOS</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Fault Modeling</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Low-Power VLSI</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Timing Analysis</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Verilog HDL</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">SystemVerilog</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">RTL Design</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">DFT · ATPG</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Synopsys Design Compiler</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">TetraMAX</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Cadence Virtuoso</span><span class="mq-i mq-sep">&#10022;</span>
+  <span class="mq-i">Sub-45nm CMOS</span><span class="mq-i mq-sep">&#10022;</span>
+</div></div>
+
+<main>
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="sec">
+  <div class="sec-circuit"></div>
+  <div class="sec-neb"></div>
+  <div class="sec-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(102,224,212,.07) 0%,transparent 70%);top:-100px;right:-80px;"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">01</span><h2 class="st">Who I <em>am</em></h2></div>
+    <div class="about-g">
+      <div class="at">
+        <p class="r">I&apos;m a <strong>Graduate Electrical Engineer</strong> pursuing my M.S. at Fresno State, with a focus on <strong>RTL design, DFT, and low-power VLSI systems</strong>. My work lives at the intersection of Verilog, scan insertion, and fault coverage &mdash; where correctness is measured in picoseconds and test patterns.</p>
+        <blockquote class="r d1">&ldquo;Designing at the boundary between silicon and signal &mdash; where every gate earns its keep.&rdquo;</blockquote>
+        <p class="r d2">I&apos;ve taken digital blocks from <strong>RTL through synthesis to ATPG</strong>, achieving <strong>98.72% fault coverage</strong> on an 8-bit SIPO shift register via scan-chain insertion. I&apos;ve also designed a <strong>low-leakage D Flip-Flop</strong> using the Modified Self-Voltage Level technique with parity-based fault detection for sub-45nm CMOS &mdash; validated from Design Compiler down to Virtuoso.</p>
+        <div class="ach-g r d3">
+          <div class="ach"><div class="n">98.72%</div><div class="l">Fault coverage<br>via ATPG &mdash; TetraMAX</div></div>
+          <div class="ach"><div class="n">~18%</div><div class="l">Travel distance<br>reduction &mdash; multi-arm LP</div></div>
+          <div class="ach"><div class="n">8-bit</div><div class="l">SIPO shift register<br>RTL to gate-level</div></div>
+          <div class="ach"><div class="n">&lt;45nm</div><div class="l">Low-leakage flip-flop<br>Modified SVL technique</div></div>
+        </div>
+      </div>
+      <div class="r d2">
+        <div class="fr"><span class="fk">Location</span><span class="fv">Fresno, California</span></div>
+        <div class="fr"><span class="fk">Program</span><span class="fv">M.S. ECE &middot; CSU Fresno</span></div>
+        <div class="fr"><span class="fk">Graduation</span><span class="fv">Expected May 2026</span></div>
+        <div class="fr"><span class="fk">Focus</span><span class="fv">RTL &middot; DFT &middot; Low-Power VLSI</span></div>
+        <div class="fr"><span class="fk">Toolchain</span><span class="fv">Synopsys &middot; Cadence &middot; ModelSim</span></div>
+        <div class="fr"><span class="fk">HDL</span><span class="fv">Verilog &middot; SystemVerilog</span></div>
+        <div class="fr"><span class="fk">Languages</span><span class="fv">English &middot; Telugu &middot; Hindi</span></div>
+        <div class="fr"><span class="fk">Availability</span><span class="fv open">Open to Opportunities</span></div>
+        <div class="fr"><span class="fk">Email</span><span class="fv"><a href="mailto:devaramsucharith@mail.fresnostate.edu">devaramsucharith@mail.fresnostate.edu</a></span></div>
+        <div class="fr"><span class="fk">Phone</span><span class="fv">+1 (559) 293-6056</span></div>
+        <div class="fr"><span class="fk">GitHub</span><span class="fv"><a href="https://github.com/devaramsucharith-cyber" target="_blank" rel="noopener">devaramsucharith-cyber</a></span></div>
+        <div class="fr"><span class="fk">LinkedIn</span><span class="fv"><a href="https://www.linkedin.com/in/sucharithsdevaram" target="_blank" rel="noopener">sucharithsdevaram</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience" class="sec">
+  <div class="lm-css"></div>
+  <div class="sec-neb"></div>
+  <div class="sec-orb" style="width:350px;height:350px;background:radial-gradient(circle,rgba(212,162,76,.07) 0%,transparent 70%);bottom:-80px;left:-60px;"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">02</span><h2 class="st">Leadership <em>&amp; Teaching</em></h2></div>
+    <div>
+      <div class="ei r">
+        <div class="em">
+          <div class="ed">Jan 2025 &ndash; Present</div>
+          <div class="ec">California State University, Fresno<small>ECE 90 &middot; Supplemental Instruction</small></div>
+        </div>
+        <div class="eb">
+          <h3>Supplemental Instruction Leader</h3>
+          <ul>
+            <li>Led <strong>collaborative problem-solving sessions</strong> in electrical circuit analysis for undergraduate ECE students &mdash; translating lecture theory into worked examples and whiteboard derivations.</li>
+            <li>Developed <strong>structured learning materials</strong> and technical documentation covering nodal analysis, mesh equations, and transient behaviour.</li>
+            <li>Built a session cadence that turned an abstract first-year course into hands-on circuit intuition for students.</li>
+          </ul>
+          <div class="etags">
+            <span class="et">Circuit Analysis</span>
+            <span class="et">Pedagogy</span>
+            <span class="et">Technical Writing</span>
+            <span class="et">Mentorship</span>
+          </div>
+        </div>
+        <div class="ea">&#8599;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section id="education" class="sec">
+  <div class="sec-circuit"></div>
+  <div class="sec-neb"></div>
+  <div class="sec-orb" style="width:380px;height:380px;background:radial-gradient(circle,rgba(102,224,212,.06) 0%,transparent 70%);top:-80px;right:-90px;"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">03</span><h2 class="st">Education <em>&amp; Coursework</em></h2></div>
+    <div>
+      <div class="ei r">
+        <div class="em">
+          <div class="ed">Aug 2024 &ndash; May 2026</div>
+          <div class="ec">California State University, Fresno<small>Fresno, California &middot; GPA 3.0 / 4.0</small></div>
+        </div>
+        <div class="eb">
+          <h3>M.S. Electrical &amp; Computer Engineering</h3>
+          <ul>
+            <li><strong>VLSI Circuits &amp; Systems</strong> &mdash; transistor-level design, standard-cell characterization, layout strategy for digital ICs.</li>
+            <li><strong>Digital System Testing for Testable Design</strong> &mdash; scan-chain insertion, ATPG, fault models, test compression, coverage analysis.</li>
+            <li><strong>Semiconductor Manufacturing &amp; SEM</strong> &mdash; process flow, thin-film characterization, sputter-coating surface analysis.</li>
+            <li><strong>Design Optimization for Engineering Systems</strong> &mdash; linear programming, VAM/MODI methods, multi-objective optimization.</li>
+          </ul>
+          <div class="etags">
+            <span class="et">VLSI</span>
+            <span class="et">DFT</span>
+            <span class="et">SEM</span>
+            <span class="et">Optimization</span>
+            <span class="et">Semiconductor Mfg</span>
+          </div>
+        </div>
+        <div class="ea">&#8599;</div>
+      </div>
+
+      <div class="ei r d1">
+        <div class="em">
+          <div class="ed">2020 &ndash; May 2024</div>
+          <div class="ec">Kakatiya Institute of Technology &amp; Science<small>Warangal, India &middot; GPA 3.5 / 4.0</small></div>
+        </div>
+        <div class="eb">
+          <h3>Bachelors in Technology &mdash; Electronics &amp; Communication Engineering</h3>
+          <ul>
+            <li>Built a strong foundation across <strong>analog &amp; digital electronics</strong>, signals &amp; systems, communication theory, and embedded systems.</li>
+            <li>Completed capstone on <strong>Brain Tumor Detection using RCNN</strong> &mdash; applying region-based convolutional networks to medical imaging for tumor localization and classification.</li>
+            <li>Developed proficiency in circuit analysis, microprocessors, and VLSI fundamentals &mdash; the groundwork for graduate specialization.</li>
+          </ul>
+          <div class="etags">
+            <span class="et">Digital Electronics</span>
+            <span class="et">Signals &amp; Systems</span>
+            <span class="et">Embedded</span>
+            <span class="et">Deep Learning</span>
+            <span class="et">VLSI Fundamentals</span>
+          </div>
+        </div>
+        <div class="ea">&#8599;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECT EXPERIENCE ═══ -->
+<section id="vlsi" class="sec">
+  <div class="lm-css"></div>
+  <div class="sec-neb"></div>
+  <div class="sec-orb" style="width:450px;height:450px;background:radial-gradient(circle,rgba(102,224,212,.08) 0%,transparent 70%);top:-100px;right:-100px;"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">04</span><h2 class="st">Project <em>Experience</em></h2></div>
+    <div class="vlsi-g">
+      <div class="vlsi-c r">
+        <div class="vlsi-m">Project 01 · DFT</div>
+        <h3>8-bit SIPO Shift Register<br>&mdash; Scan-Chain Insertion</h3>
+        <p class="pd">Jan &ndash; May 2025 &middot; Synopsys DC &middot; TetraMAX</p>
+        <ul>
+          <li>Designed and verified an <strong>8-bit SIPO shift register</strong> through the complete RTL-to-gate-level flow in Verilog.</li>
+          <li>Implemented <strong>Design for Testability</strong> by inserting scan chains via a TCL-driven Synopsys compile script.</li>
+          <li>Generated ATPG test patterns in TetraMAX, achieving <strong>98.72% fault coverage</strong> against the stuck-at fault model.</li>
+          <li>Analyzed the full PPA envelope &mdash; area, dynamic/leakage power, critical-path timing, and test coverage metrics.</li>
+        </ul>
+        <div class="sst">
+          <span class="ss">Verilog</span>
+          <span class="ss">Design Compiler</span>
+          <span class="ss">TetraMAX</span>
+          <span class="ss">Scan Insertion</span>
+          <span class="ss">ATPG</span>
+          <span class="ss">Stuck-At</span>
+          <span class="ss">TCL</span>
+          <span class="ss">PPA Analysis</span>
+        </div>
+      </div>
+
+      <div class="vlsi-c r d2">
+        <div class="vlsi-m">Project 02 · Low-Power</div>
+        <h3>Fault-Tolerant D Flip-Flop<br>&mdash; Modified SVL (sub-45nm)</h3>
+        <p class="pd">Jan &ndash; May 2025 &middot; Cadence Virtuoso &middot; ModelSim</p>
+        <ul>
+          <li>Designed a <strong>low-leakage D Flip-Flop</strong> using the Modified Self-Voltage Level (SVL) technique for sub-45nm CMOS nodes.</li>
+          <li>Integrated <strong>parity-based fault detection</strong> to improve runtime reliability of the sequential element.</li>
+          <li>Performed RTL simulation, synthesis, timing, and power analysis using <strong>Synopsys Design Compiler and ModelSim</strong>.</li>
+          <li>Validated transistor-level behaviour and layout correctness in <strong>Cadence Virtuoso</strong>.</li>
+        </ul>
+        <div class="sst">
+          <span class="ss">Cadence Virtuoso</span>
+          <span class="ss">Modified SVL</span>
+          <span class="ss">Parity Check</span>
+          <span class="ss">Sub-45nm</span>
+          <span class="ss">Leakage</span>
+          <span class="ss">ModelSim</span>
+          <span class="ss">Transistor-Level</span>
+        </div>
+      </div>
+
+      <div class="vlsi-c r">
+        <div class="vlsi-m">Project 03 · Optimization</div>
+        <h3>Multi-Arm Robotic<br>Harvest Optimization</h3>
+        <p class="pd">Aug &ndash; Dec 2025 &middot; MATLAB &middot; Linear Programming</p>
+        <ul>
+          <li>Developed a <strong>MATLAB-based optimization model</strong> using linear programming (VAM&ndash;MODI) for multi-arm harvest coordination.</li>
+          <li>Validated <strong>real-time feasibility</strong> through runtime and performance analysis across the full problem space.</li>
+          <li>Optimized coordination of 3 robotic arms, reducing total travel distance by <strong>approximately 18%</strong>.</li>
+          <li>Evaluated <strong>5+ optimization scenarios</strong> to assess scalability and robustness of the harvesting algorithm.</li>
+        </ul>
+        <div class="sst">
+          <span class="ss">MATLAB</span>
+          <span class="ss">Linear Programming</span>
+          <span class="ss">VAM &middot; MODI</span>
+          <span class="ss">Multi-Objective</span>
+          <span class="ss">Runtime Analysis</span>
+          <span class="ss">Scalability</span>
+        </div>
+      </div>
+
+      <div class="vlsi-c r d2">
+        <div class="vlsi-m">Project 04 · Semiconductor</div>
+        <h3>Plasma-Assisted Au-Pd &amp; Cu<br>Sputter Coatings Analysis</h3>
+        <p class="pd">Jan &ndash; May 2025 &middot; SEM &middot; Impedance Spectroscopy</p>
+        <ul>
+          <li>Performed <strong>SEM-based surface and thickness analysis</strong> on 3 silicon samples with Au-Pd and Cu sputter coatings.</li>
+          <li>Characterized <strong>electrical properties using impedance spectroscopy</strong> across all samples in the study.</li>
+          <li>Correlated film morphology with electrical behaviour to evaluate deposition quality and uniformity.</li>
+          <li>Documented process parameters and measurement methodology for reproducibility.</li>
+        </ul>
+        <div class="sst">
+          <span class="ss">SEM</span>
+          <span class="ss">Impedance Spec.</span>
+          <span class="ss">Thin Films</span>
+          <span class="ss">Au-Pd &middot; Cu</span>
+          <span class="ss">Silicon Samples</span>
+          <span class="ss">Tektronix 4200A</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" class="sec">
+  <div class="lm-css"></div>
+  <div class="sec-neb"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">05</span><h2 class="st">Technical <em>Skills</em></h2></div>
+    <div class="sk-g">
+      <div class="sk-col r">
+        <h4>HDL &amp; VLSI Design</h4>
+        <div class="ske"><div class="skr"><span class="skt">Verilog HDL</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="86"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">SystemVerilog</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="74"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">RTL Design &amp; Synthesis</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Low-Power Digital Design</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="75"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Sub-45nm CMOS</span><span class="skl">Familiar</span></div><div class="skb"><div class="skf" data-w="65"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">IP: I2C · UART · SPI</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="72"></div></div></div>
+      </div>
+
+      <div class="sk-col r d1">
+        <h4>DFT &amp; Verification</h4>
+        <div class="ske"><div class="skr"><span class="skt">Design for Testability</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Scan Insertion (TCL)</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="83"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">ATPG &mdash; TetraMAX</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Fault Modeling</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="76"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Gate-Level Simulation</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="74"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Timing Analysis</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="72"></div></div></div>
+      </div>
+
+      <div class="sk-col r d2">
+        <h4>EDA &amp; Semiconductor</h4>
+        <div class="ske"><div class="skr"><span class="skt">Synopsys Design Compiler</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Cadence Virtuoso · Innovus</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="72"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">ModelSim</span><span class="skl">Advanced</span></div><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Python &mdash; Scripting &amp; ML</span><span class="skl">Proficient</span></div><div class="skb"><div class="skf" data-w="75"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">SEM · Impedance Spectroscopy</span><span class="skl">Familiar</span></div><div class="skb"><div class="skf" data-w="62"></div></div></div>
+        <div class="ske"><div class="skr"><span class="skt">Tektronix 4200A</span><span class="skl">Familiar</span></div><div class="skb"><div class="skf" data-w="58"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<section id="certifications" class="sec">
+  <div class="lm-css"></div>
+  <div class="sec-neb"></div>
+  <div class="si">
+    <div class="sh r"><span class="sn">06</span><h2 class="st">Certifications <em>&amp; Credentials</em></h2></div>
+    <div class="cert-g r">
+      <div class="ct"><span class="ct-ic">◇</span><h4>SystemVerilog for RTL Design</h4><p>Certification &middot; Verification</p></div>
+      <div class="ct"><span class="ct-ic">◆</span><h4>VLSI Circuits &amp; Systems</h4><p>CSU Fresno &middot; Graduate</p></div>
+      <div class="ct"><span class="ct-ic">◈</span><h4>Digital System Testing for Testable Design</h4><p>CSU Fresno &middot; Graduate</p></div>
+      <div class="ct"><span class="ct-ic">△</span><h4>Semiconductor Manufacturing &amp; SEM</h4><p>CSU Fresno &middot; Graduate</p></div>
+      <div class="ct"><span class="ct-ic">◇</span><h4>Design Optimization for Engineering Systems</h4><p>CSU Fresno &middot; Graduate</p></div>
+      <div class="ct"><span class="ct-ic">□</span><h4>Bachelors in Technology &mdash; ECE</h4><p>KITS Warangal &middot; May 2024</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-grid"></div>
+  <div class="sec-orb" style="width:700px;height:700px;background:radial-gradient(circle,rgba(102,224,212,.06) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;"></div>
+  <p class="cta-sub r">Open to FTE &amp; Internship Opportunities</p>
+  <h2 class="cta-h r d1">A role,<br>a team,<br><em>a boulder worth pushing?</em></h2>
+  <div class="cta-acts r d2">
+    <a href="mailto:devaramsucharith@mail.fresnostate.edu" class="cta-a p">Send an Email</a>
+    <a href="https://www.linkedin.com/in/sucharithsdevaram" target="_blank" rel="noopener" class="cta-a">LinkedIn</a>
+    <a href="https://github.com/devaramsucharith-cyber" target="_blank" rel="noopener" class="cta-a">GitHub</a>
+    <a href="Sucharith_Devaram_Resume.pdf" target="_blank" class="cta-a">Download Resume</a>
+  </div>
+  <a href="mailto:devaramsucharith@mail.fresnostate.edu" class="cta-mail r d3">devaramsucharith@mail.fresnostate.edu</a>
+</section>
+</main>
+
+<footer>
+  <a href="#hero" class="fl">Sucharith Devaram</a>
+  <p>&copy; 2026 &middot; Fresno, California</p>
+  <div class="flinks">
+    <a href="https://www.linkedin.com/in/sucharithsdevaram" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/devaramsucharith-cyber" target="_blank" rel="noopener">GitHub</a>
+    <a href="Sucharith_Devaram_Resume.pdf" target="_blank">Resume</a>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+(function(){
+  var cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+  if(!cur||!cur2)return;
+  var mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function lc(){rx+=(mx-rx)*.35;ry+=(my-ry)*.35;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(lc);})();
+  document.querySelectorAll('a,button,.ei,.vlsi-c,.lc,.pj,.ct,.ach,.hcta').forEach(function(el){
+    el.addEventListener('mouseenter',function(){document.body.classList.add('hov');});
+    el.addEventListener('mouseleave',function(){document.body.classList.remove('hov');});
+  });
+})();
+
+/* STARFIELD CANVAS */
+(function(){
+  var canvas=document.getElementById('starfield');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var stars=[],numStars=260,dpr=Math.min(window.devicePixelRatio||1,2);
+  function resize(){
+    canvas.width=canvas.clientWidth*dpr;canvas.height=canvas.clientHeight*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function buildStars(){
+    stars=[];
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    for(var i=0;i<numStars;i++){
+      stars.push({
+        x:Math.random()*w,y:Math.random()*h,
+        r:Math.random()*1.2+.3,
+        base:Math.random()*.5+.35,
+        phase:Math.random()*Math.PI*2,
+        speed:Math.random()*.015+.008
+      });
+    }
+  }
+  resize();buildStars();
+  window.addEventListener('resize',function(){resize();buildStars();});
+  var t=0;
+  function tick(){
+    t+=1;
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];
+      var tw=s.base+Math.sin(t*s.speed+s.phase)*.35;
+      ctx.globalAlpha=Math.max(0,Math.min(1,tw));
+      ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* TEXT SCRAMBLE — nav links */
+(function(){
+  var CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
+  document.querySelectorAll('.nav-links a[data-text]').forEach(function(link){
+    var orig=link.dataset.text;
+    var stxt=link.querySelector('.stxt');
+    var iid=null,frame=0;
+    function scramble(){
+      frame=0;var dur=orig.length*3;clearInterval(iid);
+      iid=setInterval(function(){
+        frame++;var prog=frame/dur,rev=Math.floor(prog*orig.length);
+        stxt.innerHTML=orig.split('').map(function(c,i){
+          if(i<rev)return c;
+          return '<span class="scramble-char scrambling">'+(i>=rev?CHARS[Math.floor(Math.random()*CHARS.length)]:c)+'</span>';
+        }).join('');
+        if(frame>=dur){clearInterval(iid);stxt.textContent=orig;}
+      },30);
+    }
+    link.addEventListener('mouseenter',scramble);
+    link.addEventListener('mouseleave',function(){clearInterval(iid);stxt.textContent=orig;});
+  });
+})();
+
+/* NAV scrolled state */
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+})();
+
+/* LENIS SMOOTH SCROLL */
+(function(){
+  if(typeof Lenis === 'undefined')return;
+  var lenis=new Lenis({duration:1.2,easing:function(t){return t===1?1:1-Math.pow(2,-10*t);},smoothWheel:true});
+  function lenisRaf(time){lenis.raf(time);requestAnimationFrame(lenisRaf);}
+  requestAnimationFrame(lenisRaf);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href');
+      if(href==='#')return;
+      var target=document.querySelector(href);
+      if(target){e.preventDefault();lenis.scrollTo(target,{offset:-80,duration:1.4});}
+    });
+  });
+})();
+
+/* REVEAL + SKILL BARS with stagger */
+(function(){
+  var revealObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.skf[data-w]').forEach(function(b,i){
+          setTimeout(function(){b.style.width=b.dataset.w+'%';},i*60);
+        });
+      }
+    });
+  },{threshold:.06});
+  document.querySelectorAll('.r').forEach(function(el){revealObs.observe(el);});
+})();
+
+/* ACTIVE NAV */
+(function(){
+  var secs=document.querySelectorAll('section[id]');
+  var navAs=document.querySelectorAll('.nav-links a');
+  function updateActiveNav(){
+    var c='';
+    secs.forEach(function(s){if(window.scrollY>=s.offsetTop-160)c=s.id;});
+    navAs.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+c);
+    });
+  }
+  window.addEventListener('scroll',updateActiveNav,{passive:true});
+  updateActiveNav();
+})();
+</script>
+</body>
+</html>
